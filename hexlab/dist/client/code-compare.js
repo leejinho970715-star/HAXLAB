@@ -1,5 +1,5 @@
-import {COMPARE_PRESETS,comparisonFiles,simulateMutation,diffLines,snapshotFiles} from './code-diff.js?v=ff3dcacad5e2';
-import {scanVirtualFiles,restoreVirtualFiles} from './core.js?v=ff3dcacad5e2';
+import {COMPARE_PRESETS,comparisonFiles,simulateMutation,diffLines,snapshotFiles} from './code-diff.js?v=fc482930e671';
+import {scanVirtualFiles,restoreVirtualFiles} from './core.js?v=fc482930e671';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderCodeCompare(){return `<div class="page-heading"><div><div class="eyebrow">07 / BEFORE → AFTER → RECOVERY</div><h1><span class="terminal-chevron">&gt;</span>CODE FORENSICS.</h1><p>어디가 바뀌었는지, 무엇이 남아 있는지. 원본과 감염 이후를 나란히 확인하세요.</p></div><div class="header-badge">DIFF / VIRTUAL FILES</div></div><div id="code-comparison"></div>`;}
 export function mountCodeCompare(root,{getLabFiles,lessonPair,openConcept}={}){

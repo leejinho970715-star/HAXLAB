@@ -1,4 +1,4 @@
-import { trackingStep } from './tracking.js?v=ff3dcacad5e2';
+import { trackingStep } from './tracking.js?v=fc482930e671';
 
 const FRAGMENTS=['trace(node);','scan_sector();','route.next();','checksum: OK','map.expand();','signal.lock();','[SIM] connected','verify(origin);','0x3F8A // trace','camera.switch();','await inspect();','defense.ready();'];
 

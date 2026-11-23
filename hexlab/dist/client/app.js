@@ -1,20 +1,20 @@
-import { MODEL_LIBRARY } from './library.js?v=ff3dcacad5e2';
-import { MALWARE_PRESETS,createVirtualFiles,infectFiles,scanVirtualFiles,restoreVirtualFiles,inspectCode,validateVirus,validateRules } from './core.js?v=ff3dcacad5e2';
-import { API_BASE } from './config.js?v=ff3dcacad5e2';
-import { mountTypingBoard } from './typer.js?v=ff3dcacad5e2';
-import { renderIntroDetails,mountIntroMotion } from './intro.js?v=ff3dcacad5e2';
-import { mountBackgroundMusic } from './bgm.js?v=ff3dcacad5e2';
-import { explainReport,reportStory,reportDocument,projectedScore,removeSavedReport,restoreSavedReports } from './report.js?v=ff3dcacad5e2';
-import { mountImmersiveLab } from './immersive.js?v=ff3dcacad5e2';
-import { PROJECT_MODES,detectTechnology,projectTabs,convertProject,frameworkDocument,projectArchive } from './frameworks.js?v=ff3dcacad5e2';
-import { mountTrackingScene } from './tracking.js?v=ff3dcacad5e2';
-import { renderWelcome,mountWelcome } from './welcome.js?v=ff3dcacad5e2';
-import { mountCodeSpider } from './spider.js?v=ff3dcacad5e2';
-import { libraryCode,parseLibraryCode } from './library-code.js?v=ff3dcacad5e2';
-import { renderMailExperience,mountMailExperience } from './mail-experience.js?v=ff3dcacad5e2';
-import { renderHackingGame,mountHackingGame } from './hacking-game.js?v=ff3dcacad5e2';
-import { renderCodeCompare,mountCodeCompare } from './code-compare.js?v=ff3dcacad5e2';
-import { renderLearning,mountLearning } from './learning.js?v=ff3dcacad5e2';
+import { MODEL_LIBRARY } from './library.js?v=fc482930e671';
+import { MALWARE_PRESETS,createVirtualFiles,infectFiles,scanVirtualFiles,restoreVirtualFiles,inspectCode,validateVirus,validateRules } from './core.js?v=fc482930e671';
+import { API_BASE } from './config.js?v=fc482930e671';
+import { mountTypingBoard } from './typer.js?v=fc482930e671';
+import { renderIntroDetails,mountIntroMotion } from './intro.js?v=fc482930e671';
+import { mountBackgroundMusic } from './bgm.js?v=fc482930e671';
+import { explainReport,reportStory,reportDocument,projectedScore,removeSavedReport,restoreSavedReports } from './report.js?v=fc482930e671';
+import { mountImmersiveLab } from './immersive.js?v=fc482930e671';
+import { PROJECT_MODES,detectTechnology,projectTabs,convertProject,frameworkDocument,projectArchive } from './frameworks.js?v=fc482930e671';
+import { mountTrackingScene } from './tracking.js?v=fc482930e671';
+import { renderWelcome,mountWelcome } from './welcome.js?v=fc482930e671';
+import { mountCodeSpider } from './spider.js?v=fc482930e671';
+import { libraryCode,parseLibraryCode } from './library-code.js?v=fc482930e671';
+import { renderMailExperience,mountMailExperience } from './mail-experience.js?v=fc482930e671';
+import { renderHackingGame,mountHackingGame } from './hacking-game.js?v=fc482930e671';
+import { renderCodeCompare,mountCodeCompare } from './code-compare.js?v=fc482930e671';
+import { renderLearning,mountLearning } from './learning.js?v=fc482930e671';
 let pendingComparison=null,pendingConcept=null;
 function openComparison(pair=null){pendingComparison=pair;navigate('compare');}
 function openConcept(id='integrity'){pendingConcept=id;navigate('learn');}

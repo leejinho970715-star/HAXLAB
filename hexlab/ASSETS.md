@@ -70,3 +70,8 @@
 
 - 기존 3D `virus.png`, `defender.png`, `clamav.png`, `worm.png` 에셋을 비교실·라이브러리 배너와 새 소개 섹션에 재사용했습니다. 코드 비교 표, 카드, 필터, 편집 실습 화면은 HTML/CSS로 구현했습니다.
 - 라이브러리 개념 설명과 축약 코드 예제는 독립적으로 작성했습니다. OWASP Top 10:2025 공식 카테고리와 OWASP Cheat Sheet를 각 카드의 출처로 연결합니다. 확인 기준일: 2026-11-24.
+
+## 개발자 보안 도구함
+
+- 도구 선택의 HTTP/JWT/JSON/URL/Regex 글리프, 입출력 패널, 헤더 검토 카드와 정규식 강조는 HTML/CSS로 구현했습니다. 새 인트로 섹션은 기존 `web-workspace` 배경과 `defender.png`·`clamav.png`를 재사용합니다.
+- 참고: OWASP HTTP Headers Cheat Sheet, RFC 7519, MDN JSON.parse/encodeURIComponent/RegExp 및 Worker. 도구별 하단에 공식 참고 링크를 제공합니다. 외부 라이브러리나 설치 패키지 없이 브라우저 표준 API를 사용합니다.

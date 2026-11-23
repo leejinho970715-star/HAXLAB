@@ -1,4 +1,4 @@
-import {CONCEPTS,OWASP_2025,conceptById,filterConcepts,checkLesson} from './learning-data.js?v=fc482930e671';
+import {CONCEPTS,OWASP_2025,conceptById,filterConcepts,checkLesson} from './learning-data.js?v=fcf9709b94b0';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderLearning(){return `<div class="page-heading"><div><div class="eyebrow">08 / KNOWLEDGE → PRACTICE</div><h1><span class="terminal-chevron">&gt;</span>SECURITY FIELD GUIDE.</h1><p>용어를 읽고, 원리를 연결하고, 코드로 방어하세요.</p></div><div class="header-badge">OWASP TOP 10 / 2025</div></div><div id="learning-library"></div>`;}
 export function mountLearning(root,{navigate,openComparison,initialId}={}){

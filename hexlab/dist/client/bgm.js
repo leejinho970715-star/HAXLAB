@@ -1,4 +1,4 @@
-import { soundtrackFor } from './soundtracks.js?v=fc482930e671';
+import { soundtrackFor } from './soundtracks.js?v=fcf9709b94b0';
 
 export function mountBackgroundMusic(root) {
   let saved = {};

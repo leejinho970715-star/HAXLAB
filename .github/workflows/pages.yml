@@ -46,6 +46,10 @@ jobs:
           node --check src/mail-experience.js
           node --check src/game-core.js
           node --check src/hacking-game.js
+          node --check src/code-diff.js
+          node --check src/code-compare.js
+          node --check src/learning-data.js
+          node --check src/learning.js
           node --check server/api-proxy.mjs
           node --check src/worker.mjs
       - name: Verify security and simulation behavior

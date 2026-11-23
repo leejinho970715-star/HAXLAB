@@ -27,6 +27,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/compare",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/learn",
+      "destination": "/index.html"
+    },
+    {
       "source": "/lab",
       "destination": "/index.html"
     },

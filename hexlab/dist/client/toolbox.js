@@ -1,4 +1,4 @@
-import {analyzeHeaders,decodeJwt,formatJson,transformUrl,TOOL_EXAMPLES} from './toolbox-core.js?v=fcf9709b94b0';
+import {analyzeHeaders,decodeJwt,formatJson,transformUrl,TOOL_EXAMPLES} from './toolbox-core.js?v=7002026319cb';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TOOLS=[
  {id:'headers',glyph:'↔',name:'HTTP 헤더 분석',label:'HEADERS',description:'붙여넣은 응답 헤더에서 보안 정책과 쿠키 속성을 관찰합니다.',hint:'개발자 도구의 응답 헤더 또는 curl -I 결과를 붙여넣으세요. URL을 자동 요청하지 않습니다.',action:'헤더 분석',source:'https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html'},

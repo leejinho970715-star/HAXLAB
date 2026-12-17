@@ -88,3 +88,13 @@ OpenAI 내장 imagegen으로 생성했습니다. 프롬프트는 `hexlab/ASSETS.
 - JSON: JSON.parse/JSON.stringify로 문법 확인·정렬·압축합니다. 원문은 자동 덮어쓰지 않습니다. 숫자 정밀도와 중복 키의 마지막 값 처리에 주의 문구를 표시합니다. 입력 한도 500,000자입니다.
 - URL: 매개변수 값(Component), 전체 URI, 폼 값(공백을 +로) 모드와 반대 변환을 지원합니다. 잘못된 퍼센트/UTF-8은 오류로 표시하고 주소로 이동하지 않습니다.
 - Regex: module Worker에서 실행하며 1초(시작 시간 포함) 뒤에도 응답하지 않으면 terminate합니다. 입력 변경·도구 전환·페이지 이탈 시 작업을 취소합니다. 패턴 1,000자, 본문 65,536자, 최대 200개 일치. UTF-16 위치·캡처 그룹·일치 강조, 빈 문자열 일치의 Unicode 안전 진행을 지원합니다.
+
+## 검색엔진 소유권 확인과 사이트맵
+
+- 공통 HTML의 head에 사용자가 제공한 `google-site-verification` 메타태그를 유지합니다. 루트와 모든 콘텐츠별 생성 HTML에 포함됩니다. Search Console의 URL 접두어 속성에서 HTML 태그 확인에 사용할 수 있습니다.
+- 빌드 시 `sitemap.xml`(사이트맵 색인), `sitemap-pages.xml`(11개 대표 페이지), `robots.txt`를 생성합니다. 실제 콘텐츠 수정 일자를 알 수 없으므로 임의의 lastmod는 넣지 않습니다.
+- Vercel의 제출 주소: `https://haxlab-ten.vercel.app/sitemap.xml`. 콘텐츠는 `#/...`가 아닌 `/home`, `/scan`, `/lab/web`, `/lab/bio`, `/code`, `/mail`, `/game`, `/compare`, `/learn`, `/tools`와 루트 주소로 나열합니다.
+- Vercel은 `search-pages/*.html`의 정적 페이지를 clean URL로 연결하고, Pages는 폴더별 index.html을 생성합니다. 각 HTML은 제목·설명·canonical·OG URL과 JavaScript 실행 전의 콘텐츠 소개/직접 링크를 포함합니다. 기존 해시 링크 진입과 앱 내 전환은 계속 지원합니다. 404 문서에는 noindex를 표시합니다.
+- robots.txt는 API와 Vercel 내부 HTML 경로의 크롤링을 제외하고 사이트맵 색인 주소를 제공합니다. Pages 프로젝트 경로의 robots.txt는 도메인 루트 robots.txt를 대신하지 못하므로 Pages에서는 Search Console에 사이트맵을 직접 제출해야 합니다.
+- 실제 소유권 확인 버튼과 사이트맵 제출은 Google Search Console에서 진행해야 하며, 파일 생성·배포 자체가 소유권 승인이나 검색 결과 반영을 뜻하지는 않습니다.
+- 참고: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap · https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics · https://support.google.com/webmasters/answer/9008080

@@ -11,40 +11,48 @@
   },
   "rewrites": [
     {
+      "source": "/home",
+      "destination": "/search-pages/home.html"
+    },
+    {
       "source": "/scan",
-      "destination": "/index.html"
+      "destination": "/search-pages/scan.html"
     },
     {
       "source": "/code",
-      "destination": "/index.html"
+      "destination": "/search-pages/code.html"
     },
     {
       "source": "/mail",
-      "destination": "/index.html"
+      "destination": "/search-pages/mail.html"
     },
     {
       "source": "/game",
-      "destination": "/index.html"
+      "destination": "/search-pages/game.html"
     },
     {
       "source": "/compare",
-      "destination": "/index.html"
+      "destination": "/search-pages/compare.html"
     },
     {
       "source": "/learn",
-      "destination": "/index.html"
+      "destination": "/search-pages/learn.html"
     },
     {
       "source": "/tools",
-      "destination": "/index.html"
+      "destination": "/search-pages/tools.html"
+    },
+    {
+      "source": "/lab/web",
+      "destination": "/search-pages/lab-web.html"
+    },
+    {
+      "source": "/lab/bio",
+      "destination": "/search-pages/lab-bio.html"
     },
     {
       "source": "/lab",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/lab/:path*",
-      "destination": "/index.html"
+      "destination": "/search-pages/lab-web.html"
     }
   ]
 }

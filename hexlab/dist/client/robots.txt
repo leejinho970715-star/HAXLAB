@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /HAXLAB/api/
+
+Sitemap: https://leejinho970715-star.github.io/HAXLAB/sitemap.xml

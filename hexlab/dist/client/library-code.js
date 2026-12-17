@@ -1,4 +1,4 @@
-import { MALWARE_PRESETS,validateVirus,validateRules } from './core.js?v=fcf9709b94b0';
+import { MALWARE_PRESETS,validateVirus,validateRules } from './core.js?v=7002026319cb';
 
 export function libraryCode(key){
  if(MALWARE_PRESETS[key]){

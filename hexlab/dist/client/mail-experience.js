@@ -1,5 +1,5 @@
-import {MAIL_SCENARIOS,createMailIncident,treatMailIncident} from './mail-core.js?v=fcf9709b94b0';
-import {NEON_SPIDER_SVG} from './spider.js?v=fcf9709b94b0';
+import {MAIL_SCENARIOS,createMailIncident,treatMailIncident} from './mail-core.js?v=7002026319cb';
+import {NEON_SPIDER_SVG} from './spider.js?v=7002026319cb';
 const portrait=(key,alt)=>`<img src="./icons/${key}.png" alt="${alt}">`;
 export function renderMailExperience(){
  return `<div class="page-heading"><div><div class="eyebrow">05 / SOCIAL ENGINEERING THEATRE</div><h1><span class="terminal-chevron">&gt;</span>OPEN. INFECT. RECOVER.</h1><p>수상한 메일 한 통. 화면을 뒤덮는 감염. 그리고 당신의 첫 대응.</p></div><div class="header-badge">VIRTUAL INBOX / 03</div></div>

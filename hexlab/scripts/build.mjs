@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { buildSearchAssets,SEARCH_PAGES,searchPageFile } from './seo.mjs';
 const isVercel=process.env.VERCEL==='1';
 const origin=(process.env.SITE_ORIGIN||(isVercel?'https://'+(process.env.VERCEL_PROJECT_PRODUCTION_URL||'haxlab-ten.vercel.app'):'https://leejinho970715-star.github.io/HAXLAB')).replace(/\/$/,'');
-const moduleNames=['app.js','core.js','library.js','config.js','typer.js','intro.js','bgm.js','soundtracks.js','report.js','immersive.js','frameworks.js','tracking.js','welcome.js','spider.js','geo-views.js','library-code.js','mail-core.js','mail-experience.js','game-core.js','hacking-game.js','code-diff.js','code-compare.js','learning-data.js','learning.js','toolbox-core.js','toolbox.js','regex-worker.js'];
+const moduleNames=['app.js','core.js','library.js','config.js','typer.js','intro.js','bgm.js','soundtracks.js','report.js','immersive.js','frameworks.js','tracking.js','welcome.js','spider.js','geo-views.js','library-code.js','mail-core.js','mail-experience.js','game-core.js','hacking-game.js','code-diff.js','code-compare.js','learning-data.js','learning.js','toolbox-core.js','toolbox.js','regex-worker.js','page-metadata.js'];
 const sourceFiles=await Promise.all([...moduleNames,'style.css','index.html'].map(name=>readFile('src/'+name,'utf8')));
 const version=createHash('sha256').update(sourceFiles.join('\n')).digest('hex').slice(0,12);
 const dir=resolve('dist/client');await mkdir(dir,{recursive:true});
@@ -31,6 +31,6 @@ const searchAssets=buildSearchAssets(await readFile(resolve(dir,'index.html'),'u
 // This prevents tracked Pages directories from shadowing Vercel's clean-URL rewrites.
 for(const page of SEARCH_PAGES.filter(page=>page.path))await rm(resolve(dir,searchPageFile(page.path,!isVercel)),{force:true});
 for(const [path,content]of searchAssets){const output=resolve(dir,path);await mkdir(resolve(output,'..'),{recursive:true});await writeFile(output,content);}
-await writeFile(resolve(dir,'.nojekyll'),'');await writeFile(resolve(dir,'404.html'),searchAssets.get('index.html').replace('<head>','<head>\n  <meta name="robots" content="noindex, follow">'));
+await writeFile(resolve(dir,'.nojekyll'),'');await writeFile(resolve(dir,'404.html'),searchAssets.get('index.html').replace('index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1','noindex, follow'));
 await mkdir('dist/server',{recursive:true});await copyFile('src/worker.mjs','dist/server/index.js');
 console.log('Built '+(isVercel?'Vercel':'GitHub Pages')+' frontend: dist/client');console.log('Built Worker API: dist/server/index.js');

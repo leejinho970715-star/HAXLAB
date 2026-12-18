@@ -29,6 +29,8 @@ jobs:
         working-directory: hexlab
         run: |
           node --check src/app.js
+          node --check src/page-metadata.js
+          node --check scripts/seo.mjs
           node --check src/core.js
           node --check src/typer.js
           node --check src/intro.js

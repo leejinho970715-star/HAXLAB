@@ -98,3 +98,10 @@ OpenAI 내장 imagegen으로 생성했습니다. 프롬프트는 `hexlab/ASSETS.
 - robots.txt는 API와 Vercel 내부 HTML 경로의 크롤링을 제외하고 사이트맵 색인 주소를 제공합니다. Pages 프로젝트 경로의 robots.txt는 도메인 루트 robots.txt를 대신하지 못하므로 Pages에서는 Search Console에 사이트맵을 직접 제출해야 합니다.
 - 실제 소유권 확인 버튼과 사이트맵 제출은 Google Search Console에서 진행해야 하며, 파일 생성·배포 자체가 소유권 승인이나 검색 결과 반영을 뜻하지는 않습니다.
 - 참고: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap · https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics · https://support.google.com/webmasters/answer/9008080
+
+## SEO 메타정보 점검·보완
+
+- 페이지별 고유 제목·설명과 canonical/OG URL은 `src/page-metadata.js`의 공통 데이터로 관리합니다. 빌드 결과와 앱 내부 화면 전환이 동일한 제목·설명·대표 URL·OG/Twitter 정보를 사용합니다. 공유 이미지 원본은 1733×907 PNG이며 실제 크기·형식·HTTPS URL·대체 설명을 함께 표시합니다.
+- 검색 허용 페이지는 `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`을 표시하며, 404는 하나의 robots 태그로 `noindex, follow`를 유지합니다. 소유권 인증 태그는 그대로 유지합니다.
+- WebSite·WebPage/CollectionPage·비루트 페이지의 BreadcrumbList JSON-LD를 생성합니다. 사이트명·언어·설명·대표 URL과 이미지·탐색 경로를 연결하며, 실제로 없는 평점·리뷰·발행일·검색 기능을 만들지 않습니다. 메타태그나 구조화 데이터 추가가 검색 노출/순위를 보장하는 것은 아닙니다.
+- 참고: https://developers.google.com/search/docs/appearance/snippet · https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag · https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics · https://developers.google.com/search/docs/appearance/site-names

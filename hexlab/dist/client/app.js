@@ -1,21 +1,22 @@
-import { MODEL_LIBRARY } from './library.js?v=7002026319cb';
-import { MALWARE_PRESETS,createVirtualFiles,infectFiles,scanVirtualFiles,restoreVirtualFiles,inspectCode,validateVirus,validateRules } from './core.js?v=7002026319cb';
-import { API_BASE } from './config.js?v=7002026319cb';
-import { mountTypingBoard } from './typer.js?v=7002026319cb';
-import { renderIntroDetails,mountIntroMotion } from './intro.js?v=7002026319cb';
-import { mountBackgroundMusic } from './bgm.js?v=7002026319cb';
-import { explainReport,reportStory,reportDocument,projectedScore,removeSavedReport,restoreSavedReports } from './report.js?v=7002026319cb';
-import { mountImmersiveLab } from './immersive.js?v=7002026319cb';
-import { PROJECT_MODES,detectTechnology,projectTabs,convertProject,frameworkDocument,projectArchive } from './frameworks.js?v=7002026319cb';
-import { mountTrackingScene } from './tracking.js?v=7002026319cb';
-import { renderWelcome,mountWelcome } from './welcome.js?v=7002026319cb';
-import { mountCodeSpider } from './spider.js?v=7002026319cb';
-import { libraryCode,parseLibraryCode } from './library-code.js?v=7002026319cb';
-import { renderMailExperience,mountMailExperience } from './mail-experience.js?v=7002026319cb';
-import { renderHackingGame,mountHackingGame } from './hacking-game.js?v=7002026319cb';
-import { renderCodeCompare,mountCodeCompare } from './code-compare.js?v=7002026319cb';
-import { renderLearning,mountLearning } from './learning.js?v=7002026319cb';
-import { renderToolbox,mountToolbox } from './toolbox.js?v=7002026319cb';
+import { MODEL_LIBRARY } from './library.js?v=15ca8983cdad';
+import {updatePageMetadata} from './page-metadata.js?v=15ca8983cdad';
+import { MALWARE_PRESETS,createVirtualFiles,infectFiles,scanVirtualFiles,restoreVirtualFiles,inspectCode,validateVirus,validateRules } from './core.js?v=15ca8983cdad';
+import { API_BASE } from './config.js?v=15ca8983cdad';
+import { mountTypingBoard } from './typer.js?v=15ca8983cdad';
+import { renderIntroDetails,mountIntroMotion } from './intro.js?v=15ca8983cdad';
+import { mountBackgroundMusic } from './bgm.js?v=15ca8983cdad';
+import { explainReport,reportStory,reportDocument,projectedScore,removeSavedReport,restoreSavedReports } from './report.js?v=15ca8983cdad';
+import { mountImmersiveLab } from './immersive.js?v=15ca8983cdad';
+import { PROJECT_MODES,detectTechnology,projectTabs,convertProject,frameworkDocument,projectArchive } from './frameworks.js?v=15ca8983cdad';
+import { mountTrackingScene } from './tracking.js?v=15ca8983cdad';
+import { renderWelcome,mountWelcome } from './welcome.js?v=15ca8983cdad';
+import { mountCodeSpider } from './spider.js?v=15ca8983cdad';
+import { libraryCode,parseLibraryCode } from './library-code.js?v=15ca8983cdad';
+import { renderMailExperience,mountMailExperience } from './mail-experience.js?v=15ca8983cdad';
+import { renderHackingGame,mountHackingGame } from './hacking-game.js?v=15ca8983cdad';
+import { renderCodeCompare,mountCodeCompare } from './code-compare.js?v=15ca8983cdad';
+import { renderLearning,mountLearning } from './learning.js?v=15ca8983cdad';
+import { renderToolbox,mountToolbox } from './toolbox.js?v=15ca8983cdad';
 let pendingComparison=null,pendingConcept=null;
 function openComparison(pair=null){pendingComparison=pair;navigate('compare');}
 function openConcept(id='integrity'){pendingConcept=id;navigate('learn');}
@@ -82,7 +83,7 @@ function markMission(name){$('#mission-'+name).checked=true;saveMissions();}
 function saveMissions(){const values=['scan','edit','av'].map(s=>$('#mission-'+s).checked);try{localStorage.setItem('hexlab-missions',JSON.stringify(values));}catch{}$('#mission-progress').style.width=values.filter(Boolean).length/3*100+'%';$('#mission-caption').textContent=values.filter(Boolean).length+' / 3 COMPLETE';}
 try{JSON.parse(localStorage.getItem('hexlab-missions')||'[]').forEach((v,i)=>{if(['scan','edit','av'][i])$('#mission-'+['scan','edit','av'][i]).checked=!!v;});}catch{}document.querySelectorAll('.sidebar-mission input').forEach(i=>i.onchange=saveMissions);saveMissions();
 let disposeTypingBoard=()=>{},disposeIntroMotion=()=>{},disposeWelcome=()=>{},disposeMission=()=>{};
-function navigate(route,push=true){disposeMission();disposeMission=()=>{};disposeWelcome();disposeWelcome=()=>{};previewBuild++;immersiveLab?.dispose();immersiveLab=null;disposeIntroMotion();disposeIntroMotion=()=>{};disposeTypingBoard();disposeTypingBoard=()=>{};window.scrollTo({top:0,behavior:'instant'});page=route;if(push)history.pushState({},'','#/'+(route==='welcome'?'':route==='intro'?'home':route==='lab'?'lab/'+labMode:route));document.body.classList.toggle('intro-mode',route==='intro'||route==='welcome');document.body.classList.toggle('welcome-mode',route==='welcome');document.body.classList.toggle('code-mode',route==='code');document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===route));$('#lab-subnav').hidden=route!=='lab';$('#breadcrumb-page').textContent=route==='intro'?'ACCESS TERMINAL':route==='lab'?'SIMULATION LAB':route==='code'?'CODE TERMINAL':route==='mail'?'MAIL INCIDENT':route==='game'?'CYBER DUEL ARENA':route==='compare'?'CODE FORENSICS':route==='learn'?'SECURITY FIELD GUIDE':route==='tools'?'DEVELOPER TOOLBOX':'SECURITY SCAN';$('#sidebar').classList.remove('open');if(route==='welcome'){ $('#main-content').innerHTML=renderCodeRain()+renderWelcome(icon);disposeWelcome=mountWelcome($('#main-content'),()=>navigate('intro'));}else if(route==='lab')renderLab();else if(route==='intro')renderIntro();else if(route==='code')renderTypingPage();else if(route==='mail'){$('#main-content').innerHTML=renderMailExperience();disposeMission=mountMailExperience($('#main-content'));}else if(route==='game'){$('#main-content').innerHTML=renderHackingGame();disposeMission=mountHackingGame($('#main-content'));}else if(route==='compare'){$('#main-content').innerHTML=renderCodeCompare();disposeMission=mountCodeCompare($('#main-content'),{getLabFiles:()=>virtualFiles,lessonPair:pendingComparison,openConcept});pendingComparison=null;}else if(route==='learn'){$('#main-content').innerHTML=renderLearning();disposeMission=mountLearning($('#main-content'),{navigate:openLinkedLab,openComparison,initialId:pendingConcept});pendingConcept=null;}else if(route==='tools'){$('#main-content').innerHTML=renderToolbox();disposeMission=mountToolbox($('#main-content'),{openConcept,navigate});}else renderScan();backgroundMusic.setPage(route,labMode);}
+function navigate(route,push=true){disposeMission();disposeMission=()=>{};disposeWelcome();disposeWelcome=()=>{};previewBuild++;immersiveLab?.dispose();immersiveLab=null;disposeIntroMotion();disposeIntroMotion=()=>{};disposeTypingBoard();disposeTypingBoard=()=>{};window.scrollTo({top:0,behavior:'instant'});page=route;updatePageMetadata(route,labMode);if(push)history.pushState({},'','#/'+(route==='welcome'?'':route==='intro'?'home':route==='lab'?'lab/'+labMode:route));document.body.classList.toggle('intro-mode',route==='intro'||route==='welcome');document.body.classList.toggle('welcome-mode',route==='welcome');document.body.classList.toggle('code-mode',route==='code');document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===route));$('#lab-subnav').hidden=route!=='lab';$('#breadcrumb-page').textContent=route==='intro'?'ACCESS TERMINAL':route==='lab'?'SIMULATION LAB':route==='code'?'CODE TERMINAL':route==='mail'?'MAIL INCIDENT':route==='game'?'CYBER DUEL ARENA':route==='compare'?'CODE FORENSICS':route==='learn'?'SECURITY FIELD GUIDE':route==='tools'?'DEVELOPER TOOLBOX':'SECURITY SCAN';$('#sidebar').classList.remove('open');if(route==='welcome'){ $('#main-content').innerHTML=renderCodeRain()+renderWelcome(icon);disposeWelcome=mountWelcome($('#main-content'),()=>navigate('intro'));}else if(route==='lab')renderLab();else if(route==='intro')renderIntro();else if(route==='code')renderTypingPage();else if(route==='mail'){$('#main-content').innerHTML=renderMailExperience();disposeMission=mountMailExperience($('#main-content'));}else if(route==='game'){$('#main-content').innerHTML=renderHackingGame();disposeMission=mountHackingGame($('#main-content'));}else if(route==='compare'){$('#main-content').innerHTML=renderCodeCompare();disposeMission=mountCodeCompare($('#main-content'),{getLabFiles:()=>virtualFiles,lessonPair:pendingComparison,openConcept});pendingComparison=null;}else if(route==='learn'){$('#main-content').innerHTML=renderLearning();disposeMission=mountLearning($('#main-content'),{navigate:openLinkedLab,openComparison,initialId:pendingConcept});pendingConcept=null;}else if(route==='tools'){$('#main-content').innerHTML=renderToolbox();disposeMission=mountToolbox($('#main-content'),{openConcept,navigate});}else renderScan();backgroundMusic.setPage(route,labMode);}
 function routeFromLocation(){const path=location.hash?location.hash.slice(1):location.pathname;if(/\/lab\/bio(?:\/|$)/.test(path))labMode='bio';else if(/\/lab\/web(?:\/|$)/.test(path))labMode='web';return /\/lab(?:\/|$)/.test(path)?'lab':/\/scan(?:\/|$)/.test(path)?'scan':/\/code(?:\/|$)/.test(path)?'code':/\/mail(?:\/|$)/.test(path)?'mail':/\/game(?:\/|$)/.test(path)?'game':/\/compare(?:\/|$)/.test(path)?'compare':/\/learn(?:\/|$)/.test(path)?'learn':/\/tools(?:\/|$)/.test(path)?'tools':/\/home(?:\/|$)/.test(path)?'intro':'welcome';}
 document.querySelectorAll('[data-route]').forEach(a=>a.onclick=e=>{e.preventDefault();navigate(a.dataset.route);});window.onpopstate=window.onhashchange=()=>navigate(routeFromLocation(),false);$('.brand').onclick=e=>{e.preventDefault();navigate('intro');};$('#menu-toggle').onclick=()=>$('#sidebar').classList.toggle('open');
 let deletedReports=null;

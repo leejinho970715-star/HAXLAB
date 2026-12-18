@@ -1,4 +1,4 @@
-import { mountGeoViews } from './geo-views.js?v=7002026319cb';
+import { mountGeoViews } from './geo-views.js?v=15ca8983cdad';
 export function codeCoordinate(text){
  const latitude=text.match(/\b(?:lat|latitude)\s*["']?\s*[:=]\s*(-?\d+(?:\.\d+)?)/i);
  const longitude=text.match(/\b(?:lng|lon|longitude)\s*["']?\s*[:=]\s*(-?\d+(?:\.\d+)?)/i);

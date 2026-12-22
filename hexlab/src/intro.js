@@ -157,6 +157,37 @@ export function mountIntroMotion(root){
  root.querySelectorAll('[data-tour-jump]').forEach(button=>button.addEventListener('click',()=>{
   root.querySelector('#'+button.dataset.tourJump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
  },{signal:lifecycle.signal}));
+ const nav=root.querySelector('.experience-nav');
+ if(nav){
+  const links=Array.from(nav.querySelectorAll('[data-tour-jump]'));
+  const sections=links.map(link=>root.querySelector('#'+link.dataset.tourJump));
+  let active=null,frame=0;
+  function updateMenu(){
+   frame=0;
+   const box=nav.getBoundingClientRect();
+   const line=Math.max(nav.offsetHeight+50,innerHeight*.32);
+   const idx=sections.findIndex(section=>{
+    if(!section)return false;
+    const rect=section.getBoundingClientRect();
+    return rect.top<=line && rect.bottom>line;
+   });
+   const next=links[idx]||null;
+   if(active===next)return;
+   active?.removeAttribute('aria-current');
+   active=next;
+   if(!active)return;
+   active.setAttribute('aria-current','location');
+   const item=active.getBoundingClientRect();
+   if(item.left<box.left+4||item.right>box.right-4){
+    nav.scrollTo({left:nav.scrollLeft+item.left-box.left+(item.width-box.width)/2,behavior:'instant'});
+   }
+  }
+  function requestMenu(){if(!frame)frame=requestAnimationFrame(updateMenu)}
+  window.addEventListener('scroll',requestMenu,{...opts,passive:true});
+  window.addEventListener('resize',()=>{active?.removeAttribute('aria-current');active=null;requestMenu()},opts);
+  lifecycle.signal.addEventListener('abort',()=>cancelAnimationFrame(frame),{once:true});
+  requestMenu();
+ }
  if(!gsap||!ScrollTrigger)return()=>lifecycle.abort();
  gsap.registerPlugin(ScrollTrigger);
  const media=gsap.matchMedia();let disposed=false;
@@ -192,7 +223,15 @@ export function mountIntroMotion(root){
 // Apply sentence boundaries to visible Korean prose only. Preserve controls, editors and code.
 if(typeof document!=='undefined' && document.body){
  const layout=document.createElement('style');
- layout.textContent='body:not(.intro-mode) .app-shell #main-content{width:100%;max-width:calc(1600px + 2 * clamp(18px,3vw,64px));padding-inline:clamp(18px,3vw,64px);margin-inline:auto}';
+ layout.textContent=`
+ body:not(.intro-mode) .app-shell:not(:has(.page-heading)) #main-content{width:100%;max-width:calc(1600px + 2 * clamp(18px,3vw,64px));padding-inline:clamp(18px,3vw,64px);margin-inline:auto}
+ body:not(.intro-mode) .app-shell:has(.page-heading){--workspace-edge:max(20px,4%,calc(50% - 800px))}
+ body:not(.intro-mode) .app-shell:has(.page-heading) :is(#main-content,.topbar){box-sizing:border-box;width:100%;max-width:none;padding-inline:var(--workspace-edge);margin-inline:0}
+ body:not(.intro-mode) .app-shell:has(.page-heading) footer{width:auto;max-width:none;margin-inline:var(--workspace-edge)}
+ #main-content .intro-container .experience-nav button[aria-current="location"]{background:#56ffc0;color:#021c12;border-color:#56ffc0;border-radius:9px;box-shadow:0 0 16px #34ffaf40}
+ #main-content .intro-container .experience-nav button[aria-current="location"] span{color:#074b34}
+ 
+ `;
  document.head.append(layout);
  const excluded='style,script,code,pre,textarea,input,button,select,svg,kbd,samp,[contenteditable],.sr-only,[data-greeting-line],.hx-statement,.code-editor,.terminal-output';
  function format(text){

@@ -32,11 +32,11 @@ body:has(.hx-cover) .intro-logo{font-size:clamp(18px,2vw,30px)}
 .hx-statement:before{content:'';width:100%;height:100%;position:absolute;z-index:-1;background:radial-gradient(ellipse closest-side,#005f392e,transparent)}
 .intro-container:has(.hx-cover) .choose-heading{margin:0 0 36px;display:flex;align-items:end;gap:20px;flex-wrap:wrap;scroll-margin-top:100px}
 .intro-container:has(.hx-cover) .choose-heading h2{font:700 clamp(34px,5.5vw,95px)/1.06 Arial;letter-spacing:-.07em;color:#e5fff4}
-.hx-pager{display:flex;gap:10px;margin-left:auto}
-.hx-pager button{background:#03130f;color:#caffee;border:1px solid #76ffbf55;border-radius:50%;width:46px;height:46px;font-size:22px}
-.hx-pager button:hover{color:#03130f;background:#45ffae}
-.intro-container:has(.hx-cover) .intro-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#44ebac #163e32;gap:18px;padding:10px 0 26px;margin-bottom:7vh}
-.intro-container:has(.hx-cover) .intro-card{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;min-height:clamp(275px,24vw,412px);border-radius:25px;padding:clamp(22px,2.1vw,36px);background:radial-gradient(ellipse at right top,#0c392b,#061310 72%);transition:transform .35s,border-color .35s}
+
+
+
+.intro-container:has(.hx-cover) .intro-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.6vw,28px);margin:0 0 7vh;overflow:visible}
+.intro-container:has(.hx-cover) .intro-card{min-width:0;min-height:clamp(264px,20vw,324px);border-radius:25px;padding:clamp(22px,2.1vw,36px);background:radial-gradient(ellipse at right top,#0c392b,#061310 72%);transition:transform .35s,border-color .35s}
 .intro-container:has(.hx-cover) .intro-card:hover{transform:translateY(-7px);border-color:#51ffb0}
 .intro-container:has(.hx-cover) .intro-card h3{font-size:clamp(20px,1.9vw,32px);line-height:1.35;letter-spacing:-.055em}
 .intro-container:has(.hx-cover) .experience-section{scroll-margin-top:100px;border-top:1px solid #57ffb81c;padding-block:clamp(64px,10vw,175px)}
@@ -46,7 +46,7 @@ body:has(.hx-cover) .intro-logo{font-size:clamp(18px,2vw,30px)}
 body:has(.hx-cover) #bgm-player:not(:hover):not(:focus-within){width:48px;padding:5px;min-width:0;right:14px;border-radius:50%}
 body:has(.hx-cover) #bgm-player:not(:hover):not(:focus-within) :is(.bgm-heading,.bgm-caption,.bgm-volume){display:none}
 body:has(.hx-cover) #bgm-player .bgm-controls{margin:0}
-@media(max-width:1024px){.intro-container:has(.hx-cover) .intro-card{flex-basis:calc((100% - 18px)/2)}.hx-cover .intro-visual>img{left:68%}.intro-container:has(.hx-cover) .tour-progress{display:none}}
+@media(max-width:1024px){.intro-container:has(.hx-cover) .intro-card{min-width:0}.hx-cover .intro-visual>img{left:68%}.intro-container:has(.hx-cover) .tour-progress{display:none}}
 @media(max-width:700px){
 .hx-cover .intro-visual>img{top:19%;left:54%;width:165vw;height:78%;object-position:center}
 .hx-orbits{width:135vw;top:58%;left:51%}
@@ -56,10 +56,10 @@ body:has(.hx-cover) #bgm-player .bgm-controls{margin:0}
 .hx-actions #intro-guide,.hx-link,.hx-toplink{font-size:12px;padding:0 13px;min-height:39px;gap:6px}
 .hx-actions #intro-guide svg{display:none}
 .hx-statement{font-size:5.6vw}
-.intro-container:has(.hx-cover) .intro-card{flex-basis:88%;min-height:266px}
+.intro-container:has(.hx-cover) .intro-card{min-height:266px}
 .intro-container:has(.hx-cover) .choose-heading{gap:14px}
 .intro-container:has(.hx-cover) .choose-heading h2{width:100%}
-.hx-pager button{width:40px;height:40px}
+
 .hx-lens{display:none}}
 @media(prefers-reduced-motion:reduce){.hx-cover *{animation:none!important}.hx-lens{display:none}.hx-story,.hx-statement{height:65svh}}
 .intro-container:has(.hx-cover) .intro-card{overflow:hidden;position:relative;isolation:isolate}
@@ -72,6 +72,15 @@ body:has(.hx-cover) #bgm-player .bgm-controls{margin:0}
 body:has(.hx-cover) #bgm-player:not(:hover):not(:focus-within){display:grid;place-content:center;padding:0;width:44px;height:44px;border:none;background:transparent}
 body:has(.hx-cover) #bgm-player:not(:hover):not(:focus-within) .bgm-toggle{border-radius:50%;background:#031910}
 @media(max-width:375px){.hx-cover .intro-copy>p{font-size:14px}.hx-cover .intro-copy>p,.hx-actions{translate:0 14px}}
+
+body.intro-mode:not(.welcome-mode) #main-content,body.intro-mode .topbar{padding-inline:max(20px,5vw,calc((100% - 1600px)/2))}
+body.intro-mode .app-shell footer{margin-inline:max(20px,5vw,calc((100% - 1600px)/2))}
+.intro-container:has(.hx-cover) .intro-card>.card-number{flex-wrap:wrap;gap:8px}
+@media(max-width:960px){.intro-container:has(.hx-cover) .intro-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.intro-container:has(.hx-cover) .intro-cards{grid-template-columns:minmax(0,1fr)}}
+.intro-container .intro-cards .intro-card p br{display:block}
+.intro-container :is(.intro-card p,.experience-description,.experience-steps p,.experience-copy small,.experience-finale p){word-break:keep-all;overflow-wrap:anywhere}
+.intro-container .intro-cards .intro-card p{max-width:100%}
 </style><div class="intro-details" id="intro-details">
  <div class="experience-intro"><div class="eyebrow">// TEN WAYS TO THINK LIKE AN OPERATOR</div><h2>궁금한 웹에서,<br><span>당신의 첫 실험까지.</span></h2><p>분석으로 시작해 실험으로 이해하고, 방어로 완성하세요.<br>각 콘텐츠가 어떤 경험을 제공하는지 먼저 살펴보세요.</p><span class="tour-scroll-cue">SCROLL TO EXPLORE ${icon('arrow')}</span></div>
  <nav class="experience-nav" aria-label="콘텐츠 소개 바로가기"><button data-tour-jump="tour-scan"><span>01</span> RECON</button><button data-tour-jump="tour-web"><span>02</span> SANDBOX</button><button data-tour-jump="tour-bio"><span>03</span> DEFENSE</button><button data-tour-jump="tour-code"><span>04</span> CODE</button><button data-tour-jump="tour-mail"><span>05</span> MAIL</button><button data-tour-jump="tour-game"><span>06</span> DUEL</button><button data-tour-jump="tour-compare"><span>07</span> DIFF</button><button data-tour-jump="tour-learn"><span>08</span> LEARN</button><button data-tour-jump="tour-tools"><span>09</span> TOOLS</button><button data-tour-jump="tour-news"><span>10</span> NEWS</button></nav>
@@ -142,12 +151,7 @@ export function mountIntroMotion(root){
   const scenes=['scan-core','web-workspace','defense-core','code-terminal'];
   Array.from(cards.children).forEach((c,i)=>c.style.setProperty('--scene','url("./sections/'+scenes[i%4]+'.png")'));
   heading.querySelector('h2').textContent='Select your mission';
-  heading.insertAdjacentHTML('beforeend','<div class="hx-pager"><button aria-label="이전 실습">←</button><button aria-label="다음 실습">→</button></div>');
-  heading.querySelectorAll('.hx-pager button').forEach((button,i)=>button.addEventListener('click',()=>{
-   const step=cards.children[1].offsetLeft-cards.children[0].offsetLeft;
-   const max=cards.scrollWidth-cards.clientWidth;
-   cards.scrollTo({left:i?(cards.scrollLeft>=max-2?0:cards.scrollLeft+step):(cards.scrollLeft<2?max:cards.scrollLeft-step),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  },opts));
+
  }
 
  root.querySelectorAll('[data-tour-jump]').forEach(button=>button.addEventListener('click',()=>{
@@ -183,4 +187,30 @@ export function mountIntroMotion(root){
  const refresh=()=>{if(!disposed)ScrollTrigger.refresh();};
  document.fonts?.ready.then(refresh);
  return()=>{disposed=true;lifecycle.abort();media.revert();};
+}
+
+// Apply sentence boundaries to visible Korean prose only. Preserve controls, editors and code.
+if(typeof document!=='undefined' && document.body){
+ const layout=document.createElement('style');
+ layout.textContent='body:not(.intro-mode) .app-shell #main-content{width:100%;max-width:calc(1600px + 2 * clamp(18px,3vw,64px));padding-inline:clamp(18px,3vw,64px);margin-inline:auto}';
+ document.head.append(layout);
+ const excluded='style,script,code,pre,textarea,input,button,select,svg,kbd,samp,[contenteditable],.sr-only,[data-greeting-line],.hx-statement,.code-editor,.terminal-output';
+ function format(text){
+  const el=text.parentElement;
+  if(!el||!el.closest('p,li,dd,small,blockquote,h1,h2,h3,h4,td,label,article,section,dialog,.toast')||(el.closest(excluded)&&!el.closest(".intro-card p")))return;
+  const sentences=text.data.split(/(?<=[요다][.!?。])\s+(?=\S)/u);
+  if(sentences.length===1)return;
+  const group=document.createDocumentFragment();
+  sentences.forEach((s,i)=>{if(i)group.append(document.createElement('br'));group.append(s)});
+  text.replaceWith(group)
+ }
+ function flow(node){
+  if(node.nodeType===3){if(/[요다][.!?。]/.test(node.data))format(node);return}
+  if(node.nodeType!==1||node.matches(excluded))return;
+  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+  const list=[];while(walker.nextNode())if(/[요다][.!?。]/.test(walker.currentNode.data))list.push(walker.currentNode);
+  list.forEach(format)
+ }
+ flow(document.body);
+ new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)flow(node)}).observe(document.body,{subtree:true,childList:true});
 }

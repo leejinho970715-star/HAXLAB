@@ -3,7 +3,76 @@ const scenes={SCAN:['scan-core','빛나는 스캔 링과 보안 방패에 둘러
 const pane=(label,content,foot)=>{const [scene,alt]=scenes[label.split(' /')[0]];return `<div class="experience-demo"><div class="tour-pane-top"><span><i></i><i></i><i></i></span><b>${label}</b><em>PREVIEW</em></div><div class="tour-scene"><img class="tour-floating" src="./sections/${scene}.png" alt="${alt}" width="1536" height="1024" loading="lazy" decoding="async"></div>${content}<div class="tour-pane-foot"><span class="signal-dot"></span>${foot}</div></div>`;};
 
 export function renderIntroDetails(icon){
- return `<div class="intro-details" id="intro-details">
+ return `<style>body:has(.hx-cover) #main-content{overflow:clip;padding-top:0}
+body:has(.hx-cover) .intro-container{width:100%;max-width:1600px;margin:auto;position:relative}
+body:has(.hx-cover) .intro-topline{position:absolute;top:22px;left:0;right:0;z-index:4;margin:0}
+body:has(.hx-cover) .intro-logo{font-size:clamp(18px,2vw,30px)}
+.hx-toplink,.hx-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b8ffe263;border-radius:100px;padding:12px 20px;color:#e9fff8;text-decoration:none;font-weight:700;font-size:14px;background:#04140fad;gap:18px;transition:.3s}
+.hx-link{background:#55ffc1;color:#031810;border-color:transparent}
+.hx-toplink:hover,.hx-link:hover{background:white;color:#031810;transform:translateY(-2px)}
+.intro-container .intro-hero.hx-cover{--zoom:1;position:relative;display:block;height:calc(100svh - 56px);min-height:610px;margin:0;padding:0;isolation:isolate}
+.hx-cover:before{content:'';position:absolute;inset:0 calc(50% - 50vw);z-index:-3;background:radial-gradient(ellipse at 67% 43%,#075440,#00251cca 31%,#010a08eb 68%)}
+.hx-cover .intro-visual{position:absolute!important;inset:0 calc(50% - 50vw)!important;width:100vw!important;height:100%!important;min-height:0;aspect-ratio:auto;max-width:none;overflow:hidden;border:0;box-shadow:none;background:transparent;border-radius:0;z-index:-1;margin:0;pointer-events:none}
+.hx-cover .intro-visual>img{position:absolute;top:0;left:63%;width:max(78vw,760px);height:110%;max-width:none;object-fit:cover;object-position:50% 40%;transform:translateX(-50%) scale(var(--zoom,1));mask-image:radial-gradient(ellipse closest-side,#000 40%,transparent 100%);animation:none;filter:saturate(1.3) brightness(1.2);opacity:1}
+.hx-cover .intro-visual:before,.hx-cover .intro-visual:after,.hx-cover .intro-visual>:not(img),.hx-cover .intro-system,.hx-cover .eyebrow{display:none!important}
+.hx-cover .intro-copy{position:static;display:block;padding:0;max-width:none;color:white}
+.hx-cover .intro-copy>p{padding:0;margin:0;position:absolute;left:0;top:20%;font:600 clamp(19px,2vw,35px)/1.55 Arial,sans-serif;color:#eefff9;letter-spacing:-.05em;text-shadow:0 2px 18px #00140d;animation:hx-rise .85s both}
+.hx-cover .intro-copy h1{position:absolute;bottom:8%;left:0;right:0;white-space:nowrap;font:700 min(23vw,32svh,402px)/.95 Arial,sans-serif;letter-spacing:-.042em;margin:0;color:#f1fff9;text-align:center;background:linear-gradient(175deg,#f4fff9 32%,#b8ffe5 58%,#37ffaf 90%);background-clip:text;-webkit-text-fill-color:transparent;animation:hx-rise 1s .16s both;pointer-events:none;filter:drop-shadow(0 5px 25px #001c1855)}
+.hx-actions{display:flex;gap:10px;position:absolute;left:0;top:calc(20% + clamp(86px,7.8vw,145px));animation:hx-rise .9s .12s both}
+.hx-actions #intro-guide{min-height:44px;border-radius:50px;white-space:nowrap;margin:0;padding:0 18px;color:#eafff3;background:#04140f8c;border:1px solid #ceffe65c}
+.hx-orbits{position:absolute;left:64%;top:45%;width:min(80vw,116vh);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-25deg);z-index:-2}
+.hx-orbits i{position:absolute;inset:0;border:1px solid #69ffd648;border-radius:50%;transform:rotate(var(--a)) scaleY(.56);animation:hx-flux 10s ease-in-out infinite alternate}
+.hx-orbits i:nth-child(5n){border-color:#71ffd69e;box-shadow:inset 0 0 25px #00ffa81a}
+@keyframes hx-flux{to{transform:rotate(calc(var(--a) + 38deg)) scaleY(.74)}}
+@keyframes hx-rise{from{opacity:0;translate:0 38px;clip-path:inset(0 0 100%)}to{opacity:1;translate:0;clip-path:inset(0)}}
+.hx-lens{position:absolute;pointer-events:none;width:32vw;aspect-ratio:1;backdrop-filter:blur(14px);mask-image:radial-gradient(black,transparent 69%);transform:translate(-50%,-50%);opacity:0;transition:opacity .25s;z-index:-1}
+.hx-story{height:175svh;position:relative;margin-bottom:7vh}
+.hx-statement{position:sticky;top:0;display:grid;align-content:center;justify-items:center;text-align:center;height:100svh;font:700 clamp(24px,4.7vw,85px)/1.4 Arial,sans-serif;letter-spacing:-.065em;color:#f1fff6}
+.hx-statement span:last-child{color:#45ffae}
+.hx-statement:before{content:'';width:100%;height:100%;position:absolute;z-index:-1;background:radial-gradient(ellipse closest-side,#005f392e,transparent)}
+.intro-container:has(.hx-cover) .choose-heading{margin:0 0 36px;display:flex;align-items:end;gap:20px;flex-wrap:wrap;scroll-margin-top:100px}
+.intro-container:has(.hx-cover) .choose-heading h2{font:700 clamp(34px,5.5vw,95px)/1.06 Arial;letter-spacing:-.07em;color:#e5fff4}
+.hx-pager{display:flex;gap:10px;margin-left:auto}
+.hx-pager button{background:#03130f;color:#caffee;border:1px solid #76ffbf55;border-radius:50%;width:46px;height:46px;font-size:22px}
+.hx-pager button:hover{color:#03130f;background:#45ffae}
+.intro-container:has(.hx-cover) .intro-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#44ebac #163e32;gap:18px;padding:10px 0 26px;margin-bottom:7vh}
+.intro-container:has(.hx-cover) .intro-card{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;min-height:clamp(275px,24vw,412px);border-radius:25px;padding:clamp(22px,2.1vw,36px);background:radial-gradient(ellipse at right top,#0c392b,#061310 72%);transition:transform .35s,border-color .35s}
+.intro-container:has(.hx-cover) .intro-card:hover{transform:translateY(-7px);border-color:#51ffb0}
+.intro-container:has(.hx-cover) .intro-card h3{font-size:clamp(20px,1.9vw,32px);line-height:1.35;letter-spacing:-.055em}
+.intro-container:has(.hx-cover) .experience-section{scroll-margin-top:100px;border-top:1px solid #57ffb81c;padding-block:clamp(64px,10vw,175px)}
+.intro-container:has(.hx-cover) .experience-demo{border-radius:28px}
+.intro-container:has(.hx-cover) .experience-nav{max-width:100%;width:fit-content;display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:start;scrollbar-width:thin}
+.intro-container:has(.hx-cover) .experience-nav button{flex-shrink:0}
+body:has(.hx-cover) #bgm-player:not(:hover):not(:focus-within){width:48px;padding:5px;min-width:0;right:14px;border-radius:50%}
+body:has(.hx-cover) #bgm-player:not(:hover):not(:focus-within) :is(.bgm-heading,.bgm-caption,.bgm-volume){display:none}
+body:has(.hx-cover) #bgm-player .bgm-controls{margin:0}
+@media(max-width:1024px){.intro-container:has(.hx-cover) .intro-card{flex-basis:calc((100% - 18px)/2)}.hx-cover .intro-visual>img{left:68%}.intro-container:has(.hx-cover) .tour-progress{display:none}}
+@media(max-width:700px){
+.hx-cover .intro-visual>img{top:19%;left:54%;width:165vw;height:78%;object-position:center}
+.hx-orbits{width:135vw;top:58%;left:51%}
+.hx-cover .intro-copy h1{font-size:22vw;bottom:10%}
+.hx-cover .intro-copy>p{top:14%;font-size:clamp(16px,4.55vw,24px)}
+.hx-actions{top:calc(14% + 17vw);gap:7px}
+.hx-actions #intro-guide,.hx-link,.hx-toplink{font-size:12px;padding:0 13px;min-height:39px;gap:6px}
+.hx-actions #intro-guide svg{display:none}
+.hx-statement{font-size:5.6vw}
+.intro-container:has(.hx-cover) .intro-card{flex-basis:88%;min-height:266px}
+.intro-container:has(.hx-cover) .choose-heading{gap:14px}
+.intro-container:has(.hx-cover) .choose-heading h2{width:100%}
+.hx-pager button{width:40px;height:40px}
+.hx-lens{display:none}}
+@media(prefers-reduced-motion:reduce){.hx-cover *{animation:none!important}.hx-lens{display:none}.hx-story,.hx-statement{height:65svh}}
+.intro-container:has(.hx-cover) .intro-card{overflow:hidden;position:relative;isolation:isolate}
+.intro-container:has(.hx-cover) .intro-card:after{content:'';position:absolute;inset:20% -20% -12% 14%;background:var(--scene) center/contain no-repeat;opacity:.36;mask-image:radial-gradient(ellipse,#000 28%,transparent 68%);pointer-events:none;transition:transform .65s,opacity .45s;z-index:-1}
+.intro-container:has(.hx-cover) .intro-card:hover:after{transform:scale(1.12);opacity:.6}
+.intro-container:has(.hx-cover) .intro-card p{font-size:14px;line-height:1.65;text-shadow:0 1px 6px #001b0d}
+.intro-container:has(.hx-cover) .intro-card-bottom{color:#d8ffec}
+.hx-cover .intro-copy h1{padding-right:.04em}
+.hx-actions #intro-guide{min-width:0;width:auto}
+body:has(.hx-cover) #bgm-player:not(:hover):not(:focus-within){display:grid;place-content:center;padding:0;width:44px;height:44px;border:none;background:transparent}
+body:has(.hx-cover) #bgm-player:not(:hover):not(:focus-within) .bgm-toggle{border-radius:50%;background:#031910}
+@media(max-width:375px){.hx-cover .intro-copy>p{font-size:14px}.hx-cover .intro-copy>p,.hx-actions{translate:0 14px}}
+</style><div class="intro-details" id="intro-details">
  <div class="experience-intro"><div class="eyebrow">// TEN WAYS TO THINK LIKE AN OPERATOR</div><h2>궁금한 웹에서,<br><span>당신의 첫 실험까지.</span></h2><p>분석으로 시작해 실험으로 이해하고, 방어로 완성하세요.<br>각 콘텐츠가 어떤 경험을 제공하는지 먼저 살펴보세요.</p><span class="tour-scroll-cue">SCROLL TO EXPLORE ${icon('arrow')}</span></div>
  <nav class="experience-nav" aria-label="콘텐츠 소개 바로가기"><button data-tour-jump="tour-scan"><span>01</span> RECON</button><button data-tour-jump="tour-web"><span>02</span> SANDBOX</button><button data-tour-jump="tour-bio"><span>03</span> DEFENSE</button><button data-tour-jump="tour-code"><span>04</span> CODE</button><button data-tour-jump="tour-mail"><span>05</span> MAIL</button><button data-tour-jump="tour-game"><span>06</span> DUEL</button><button data-tour-jump="tour-compare"><span>07</span> DIFF</button><button data-tour-jump="tour-learn"><span>08</span> LEARN</button><button data-tour-jump="tour-tools"><span>09</span> TOOLS</button><button data-tour-jump="tour-news"><span>10</span> NEWS</button></nav>
  <div class="tour-scroll-track" aria-hidden="true"><i class="tour-progress-fill"></i></div>
@@ -54,6 +123,33 @@ export function renderIntroDetails(icon){
 export function mountIntroMotion(root){
  const {gsap,ScrollTrigger}=window;
  const lifecycle=new AbortController();
+ const hero=root.querySelector('.intro-hero'),opts={signal:lifecycle.signal};
+ if(hero){
+  hero.classList.add('hx-cover');
+  const logo=root.querySelector('.intro-topline'),guide=root.querySelector('#intro-guide'),cards=root.querySelector('.intro-cards'),heading=root.querySelector('#mission-selector');
+  logo.lastElementChild.outerHTML='<a class="hx-toplink" href="https://leejinho970715-star.github.io/hacking_list/" target="_blank" rel="noopener noreferrer">보안 뉴스 ↗</a>';
+  hero.querySelector('h1').textContent='HEXLAB';
+  hero.querySelector('.intro-copy>p').innerHTML='실제 위협을 가상 환경에서 만나고,<br>직접 실험하며 방어하는 법을 배웁니다.';
+  const actions=document.createElement('div');actions.className='hx-actions';
+  actions.innerHTML='<button type="button" class="hx-link" data-tour-jump="mission-selector">실습 선택 ↓</button>';
+  guide.textContent='이용 가이드';guide.after(actions);actions.append(guide);
+  hero.insertAdjacentHTML('afterbegin','<div class="hx-orbits" aria-hidden="true">'+Array.from({length:22},(_,i)=>'<i style="--a:'+i*4+'deg"></i>').join('')+'</div>');
+  hero.querySelector('.intro-visual').insertAdjacentHTML('afterend','<div class="hx-lens"></div>');
+  const lens=hero.querySelector('.hx-lens');
+  hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=hero.getBoundingClientRect();lens.style.cssText='opacity:1;left:'+(e.clientX-b.left)+'px;top:'+(e.clientY-b.top)+'px'},opts);
+  hero.addEventListener('pointerleave',()=>lens.style.opacity='0',opts);
+  hero.insertAdjacentHTML('afterend','<div class="hx-story"><div class="hx-statement"><span>위험을 발견하고,</span><span>공격이 미치는 영향을 살펴보고,</span><span>직접 방어해 보세요.</span></div></div>');
+  const scenes=['scan-core','web-workspace','defense-core','code-terminal'];
+  Array.from(cards.children).forEach((c,i)=>c.style.setProperty('--scene','url("./sections/'+scenes[i%4]+'.png")'));
+  heading.querySelector('h2').textContent='Select your mission';
+  heading.insertAdjacentHTML('beforeend','<div class="hx-pager"><button aria-label="이전 실습">←</button><button aria-label="다음 실습">→</button></div>');
+  heading.querySelectorAll('.hx-pager button').forEach((button,i)=>button.addEventListener('click',()=>{
+   const step=cards.children[1].offsetLeft-cards.children[0].offsetLeft;
+   const max=cards.scrollWidth-cards.clientWidth;
+   cards.scrollTo({left:i?(cards.scrollLeft>=max-2?0:cards.scrollLeft+step):(cards.scrollLeft<2?max:cards.scrollLeft-step),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  },opts));
+ }
+
  root.querySelectorAll('[data-tour-jump]').forEach(button=>button.addEventListener('click',()=>{
   root.querySelector('#'+button.dataset.tourJump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
  },{signal:lifecycle.signal}));
@@ -63,6 +159,10 @@ export function mountIntroMotion(root){
  media.add({motion:'(prefers-reduced-motion: no-preference)',desktop:'(min-width: 761px)'},context=>{
   if(!context.conditions.motion)return;
   const distance=context.conditions.desktop?46:24;
+  if(hero){
+   gsap.to(hero,{'--zoom':1.17,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.45}});
+   gsap.fromTo('.hx-statement span',{y:52,opacity:.04,filter:'blur(14px)'},{y:0,opacity:1,filter:'blur(0px)',stagger:.42,ease:'power1.out',scrollTrigger:{trigger:'.hx-story',start:'top 75%',end:'top -42%',scrub:.32}});
+  }
   gsap.from('.experience-intro > *',{y:distance,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.experience-intro',start:'top 85%',toggleActions:'play none none reverse'}});
   root.querySelectorAll('.experience-section').forEach(section=>{
    const timeline=gsap.timeline({scrollTrigger:{trigger:section,start:'top 82%',toggleActions:'play none none reverse'},defaults:{ease:'power3.out'}});

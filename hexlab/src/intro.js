@@ -240,7 +240,8 @@ if(typeof document!=='undefined' && document.body){
  body:not(.intro-mode) #bgm-player:not(:focus-within) .bgm-toggle{border-radius:50%;width:44px;height:44px}
  body:not(.intro-mode) #bgm-player:focus-within .bgm-controls{display:flex;align-items:center;gap:12px}
  body:not(.intro-mode) #bgm-player:focus-within .bgm-volume{flex:1;min-width:0}
- body:not(.intro-mode) #bgm-player:focus-within .bgm-toggle{order:2}
+ body:not(.intro-mode) #bgm-player:focus-within .bgm-toggle{position:absolute;right:2px;bottom:2px;width:44px;height:44px;border-radius:50%}
+ body:not(.intro-mode) #bgm-player:focus-within{padding-right:54px}
  @keyframes hxArrival{from{opacity:0;translate:0 14px}}
  @keyframes hxSpin{to{rotate:360deg}}
  body:not(.intro-mode) .app-shell:has(.page-heading){background:radial-gradient(ellipse 65vw 460px at 80% 0,#07382975,transparent),#030706}
